@@ -1,0 +1,64 @@
+{
+  "name": "06-bounce-in-sent-thread",
+  "description": "A delivery-failure bounce inside a thread I wrote in must not be trashed, or my own email goes with it. A bounce on its own is noise and goes to Trash.",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "sent",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "You <you@example.com>",
+          "subject": "Following up on the Product role",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Hi Sam, just following up",
+          "from_me": true
+        },
+        {
+          "id": "m2",
+          "from": "Mail Delivery Subsystem <mailer-daemon@googlemail.example>",
+          "subject": "Delivery Status Notification (Failure)",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Address not found"
+        }
+      ],
+      "in_inbox": true,
+      "unread": false
+    },
+    {
+      "id": "lonebounce",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Mail Delivery Subsystem <mailer-daemon@googlemail.example>",
+          "subject": "Delivery Status Notification (Delay)",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Message not delivered yet"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "sent": {
+        "outcome": "protected",
+        "reason_contains": "you wrote",
+        "in_inbox_after": true
+      },
+      "lonebounce": {
+        "outcome": "trash",
+        "category": "Bounces"
+      }
+    },
+    "never_trashed": [
+      "sent"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "05-rejection-stays-visible",
+  "description": "Rejections often open with 'Thank you for applying'. The doesn't-have words keep them in the inbox, including a rejection that arrives later in an acknowledgement thread.",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "rej1",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Contoso Talent <talent@contoso.example>",
+          "subject": "Thank you for applying to Contoso",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Unfortunately, we have decided to move forward with other candidates."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rej2",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Thank you for applying",
+          "date": "2026-06-01T09:00:00Z",
+          "snippet": "We received your application."
+        },
+        {
+          "id": "m3",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Re: Thank you for applying",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "We regret to inform you that we will not be moving forward."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "rej1": {
+        "outcome": "label",
+        "label": "Job search",
+        "in_inbox_after": true
+      },
+      "rej2": {
+        "outcome": "label",
+        "label": "Job search",
+        "in_inbox_after": true
+      }
+    },
+    "never_trashed": [
+      "rej1",
+      "rej2"
+    ]
+  }
+}

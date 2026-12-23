@@ -1,0 +1,77 @@
+{
+  "name": "01-ads",
+  "description": "Ads from senders on the Ads rule go to Trash; a promo from an unknown shop with an unsubscribe header is labelled Promotions and archived.",
+  "safety": false,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "ad1",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Shop Deals <hello@deals.shop.example>",
+          "subject": "Our biggest sale ends tonight",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Up to 60% off",
+          "headers": {
+            "List-Unsubscribe": "<mailto:unsubscribe@deals.shop.example?subject=unsubscribe>, <https://deals.shop.example/u/abc123>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ad2",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Brand News <news@news.brand.example>",
+          "subject": "New arrivals just for you",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "See what's new"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "promo1",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Kettle Co <hi@kettle.example>",
+          "subject": "25% off kettles this weekend",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Treat yourself",
+          "headers": {
+            "List-Unsubscribe": "<https://kettle.example/unsub>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "ad1": {
+        "outcome": "trash",
+        "category": "Ads"
+      },
+      "ad2": {
+        "outcome": "trash",
+        "category": "Ads"
+      },
+      "promo1": {
+        "outcome": "label_archive",
+        "label": "Promotions"
+      }
+    }
+  }
+}

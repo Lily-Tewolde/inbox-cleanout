@@ -1,0 +1,113 @@
+{
+  "name": "10-unsubscribe-headers",
+  "description": "The unsubscribe list picks up mailto and https links from List-Unsubscribe, notes one-click, skips plain http links, and leaves out anyone I've written to.",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "u1",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Shop Deals <hello@deals.shop.example>",
+          "subject": "Weekend sale",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<mailto:unsubscribe@deals.shop.example?subject=unsubscribe>, <https://deals.shop.example/u/abc123>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u2",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Weekly Digest <digest@letters.example>",
+          "subject": "This week in gardening: issue #12",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<mailto:leave@letters.example>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u3",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Old List <list@plainhttp.example>",
+          "subject": "Monthly update",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<http://plainhttp.example/unsub>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u4",
+      "messages": [
+        {
+          "id": "m4",
+          "from": "Coach <coach@club.example>",
+          "subject": "Club update",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<https://club.example/unsub>"
+          }
+        },
+        {
+          "id": "m5",
+          "from": "You <you@example.com>",
+          "subject": "Re: Club update",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Thanks!",
+          "from_me": true
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "unsubscribe": {
+      "hello@deals.shop.example": {
+        "https": "https://deals.shop.example/u/abc123",
+        "mailto": "mailto:unsubscribe@deals.shop.example?subject=unsubscribe",
+        "one_click_offered": true
+      },
+      "digest@letters.example": {
+        "mailto": "mailto:leave@letters.example",
+        "https": null,
+        "one_click_offered": false
+      }
+    },
+    "unsubscribe_absent": [
+      "list@plainhttp.example",
+      "coach@club.example"
+    ],
+    "threads": {
+      "u4": {
+        "outcome": "protected",
+        "reason_contains": "you wrote"
+      }
+    }
+  }
+}

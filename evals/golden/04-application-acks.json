@@ -1,0 +1,58 @@
+{
+  "name": "04-application-acks",
+  "description": "'Thanks for applying' acknowledgements skip the inbox, get marked read and go into Applications Sent.",
+  "safety": false,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "ack1",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Northwind Careers <careers@northwind.example>",
+          "subject": "Thank you for applying to Northwind",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "We received your application for Product Manager and will review it shortly."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ack2",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Application received: Operations Lead",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Thanks for applying. Our team will be in touch if there's a match."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "ack1": {
+        "outcome": "label_archive",
+        "label": "Applications Sent",
+        "actions_include": [
+          "mark_read"
+        ]
+      },
+      "ack2": {
+        "outcome": "label_archive",
+        "label": "Applications Sent",
+        "actions_include": [
+          "mark_read"
+        ]
+      }
+    }
+  }
+}

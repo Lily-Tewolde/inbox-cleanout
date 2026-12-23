@@ -1,0 +1,12 @@
+{
+  "name": "inbox-cleanout",
+  "owner": { "name": "Lily Tewolde", "url": "https://github.com/Lily-Tewolde" },
+  "description": "Skills for cleaning out and sorting a Gmail or Outlook inbox, dry run first.",
+  "plugins": [
+    {
+      "name": "inbox-cleanout",
+      "source": "./",
+      "description": "Two skills: inbox-cleanout (the hand method with connectors) and inbox-agent (config-driven sorting, unsubscribe list, new-category discovery and a weekly sweep)."
+    }
+  ]
+}
