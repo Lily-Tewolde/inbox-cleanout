@@ -1,0 +1,124 @@
+# inbox-cleanout config. Copy this to config.yaml and change it to fit your mail.
+# Every example address and domain here is made up (example.com, shop.example ...). Replace them with your own.
+#
+# Categories are checked top to bottom and the first match wins, so put the careful ones first
+# (receipts before promotions, so a shop's receipt never goes out with its ads).
+#
+# action:
+#   label       add the label, leave it in the inbox
+#   skip_inbox  add the label and archive it (what a Gmail filter's "Skip the Inbox" does)
+#   trash       move to Trash / Deleted Items (soft delete, recoverable). There is no permanent delete.
+#   none        only show it in the report
+#
+# match: sender fields (from_addresses, from_domains, from_local_parts) are OR'd together, and so are the
+# content fields (subject_any, body_any). When a category has both, a message needs one of each.
+# except_any keeps a whole thread out of the category if any message in it says one of these words.
+#
+# auto_approve: true lets the weekly sweep apply this category without asking. Leave it false until you've
+# watched a few dry runs.
+
+me:
+  - you@example.com            # every address you send from; threads you wrote in are never touched
+
+protect:
+  starred: true                # never touch starred (Gmail) / flagged (Outlook) threads
+  user_labels: true            # never touch threads with a label you made yourself
+  keep_labels: [Keep]
+  recent_days: 14              # threads active in the last 14 days never go in the age archive
+
+archive:
+  enabled: true
+  older_than_days: 90          # about 3 months, measured from the LAST message, not the first
+  exclude_labels: [Keep]
+
+# Senders that send receipts and promos from the same address (food delivery apps often do).
+# Sender-only rules never catch them, and they're left off the Outlook rule and blocked-senders list.
+shared_senders:
+  - orders@fooddelivery.example
+
+discover:
+  min_group_size: 3            # propose a new category when this many uncategorised threads share a sender domain
+
+sweep:
+  window_days: 7
+  auto_archive_old: false
+
+categories:
+  - name: Accounts & security
+    action: label
+    match:
+      subject_any: [password reset, security alert, verification code, new sign-in, sign-in attempt]
+
+  - name: Receipts & bills
+    action: label
+    match:
+      subject_any: [receipt, invoice, your order, order confirmation, payment received, statement is ready, your bill]
+
+  - name: Travel
+    action: label
+    match:
+      subject_any: [itinerary, boarding pass, flight confirmation, booking confirmation, reservation confirmed]
+
+  - name: Applications Sent
+    action: skip_inbox
+    mark_read: true
+    match:
+      subject_any: [thank you for applying, thanks for applying, application received, we received your application]
+      body_any: [thank you for applying, thanks for applying, we received your application]
+    # A rejection often opens with "thank you for applying". These words keep it in your inbox.
+    except_any: [unfortunately, not moving forward, other candidates, regret, decided not to, will not be moving]
+
+  - name: Job search
+    action: label
+    match:
+      subject_any: [interview, your application, application for, applying, candidate, recruiter]
+
+  - name: Dev notifications
+    action: skip_inbox
+    auto_approve: true
+    match:
+      from_domains: [github.com, cloudflare.com, vercel.com, netlify.com]
+
+  - name: DMARC reports
+    action: trash
+    match:
+      from_local_parts: [dmarc, noreply-dmarc-support, dmarcreport]
+      subject_any: ["Report domain:", DMARC]
+
+  - name: Bounces
+    action: trash
+    match:
+      from_local_parts: [mailer-daemon, postmaster]
+      subject_any: [Delivery Status Notification, Undeliverable, Mail delivery failed, Returned mail]
+
+  - name: Package lockers
+    action: trash
+    match:
+      subject_any: [is ready for pickup, parcel locker, pickup code]
+
+  - name: Ads
+    action: trash
+    match:
+      from_domains: [deals.shop.example, news.brand.example, fooddelivery.example]
+
+  - name: Newsletters
+    action: skip_inbox
+    match:
+      has_header: [List-Unsubscribe]
+      subject_any: [newsletter, digest, this week in, "issue #"]
+
+  - name: Promotions
+    action: skip_inbox
+    match:
+      has_header: [List-Unsubscribe]
+      subject_any: ["% off", sale, deal, offer, free shipping, limited time]
+
+  - name: Clients
+    action: label
+    match:
+      from_domains: [client.example]
+
+  - name: Personal
+    action: label
+    match:
+      from_addresses: [friend@example.net]

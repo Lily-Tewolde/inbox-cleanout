@@ -1,0 +1,56 @@
+# Example only. It does nothing until you copy it into .github/workflows/ in your OWN private repo.
+# Read docs/scheduling.md first: this gives GitHub's runners a sign-in token for your mailbox.
+#
+# Every scheduled run is a report only. Changes happen only when you start a run by hand
+# (Actions > Weekly inbox sweep > Run workflow) and tick "apply_auto_approved", and even then
+# only for categories your config marks auto_approve: true.
+name: Weekly inbox sweep
+
+on:
+  schedule:
+    - cron: "17 15 * * 0"   # Sundays 15:17 UTC
+  workflow_dispatch:
+    inputs:
+      apply_auto_approved:
+        description: "Apply categories marked auto_approve (otherwise report only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "./agent[gmail]"
+      - name: Write the sign-in files from secrets (never committed)
+        env:
+          GMAIL_CREDENTIALS_JSON: ${{ secrets.GMAIL_CREDENTIALS_JSON }}
+          GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ic"
+          printf '%s' "$GMAIL_CREDENTIALS_JSON" > "$RUNNER_TEMP/ic/credentials.json"
+          printf '%s' "$GMAIL_TOKEN_JSON" > "$RUNNER_TEMP/ic/token.json"
+          chmod 600 "$RUNNER_TEMP/ic/"*.json
+      - name: Sweep
+        run: |
+          FLAGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.apply_auto_approved }}" = "true" ]; then
+            FLAGS="--apply-auto-approved"
+          fi
+          inbox-cleanout sweep --config config.yaml --provider gmail \
+            --credentials "$RUNNER_TEMP/ic/credentials.json" --token "$RUNNER_TEMP/ic/token.json" \
+            --out sweep-report.md $FLAGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-report
+          path: sweep-report.md
+          retention-days: 7
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/ic"

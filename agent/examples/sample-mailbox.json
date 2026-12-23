@@ -1,0 +1,603 @@
+{
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "_about": "A made-up mailbox for trying the tool with --provider fake. Built from the golden fixtures in evals/golden/.",
+  "threads": [
+    {
+      "id": "ad1",
+      "messages": [
+        {
+          "id": "ad1-m1",
+          "from": "Shop Deals <hello@deals.shop.example>",
+          "subject": "Our biggest sale ends tonight",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Up to 60% off",
+          "headers": {
+            "List-Unsubscribe": "<mailto:unsubscribe@deals.shop.example?subject=unsubscribe>, <https://deals.shop.example/u/abc123>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ad2",
+      "messages": [
+        {
+          "id": "ad2-m2",
+          "from": "Brand News <news@news.brand.example>",
+          "subject": "New arrivals just for you",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "See what's new"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "promo1",
+      "messages": [
+        {
+          "id": "promo1-m3",
+          "from": "Kettle Co <hi@kettle.example>",
+          "subject": "25% off kettles this weekend",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Treat yourself",
+          "headers": {
+            "List-Unsubscribe": "<https://kettle.example/unsub>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rcpt",
+      "messages": [
+        {
+          "id": "rcpt-m1",
+          "from": "Food Delivery <orders@fooddelivery.example>",
+          "subject": "Your order receipt from Noodle Bar",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Total $24.10"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "fdpromo",
+      "messages": [
+        {
+          "id": "fdpromo-m2",
+          "from": "Food Delivery <orders@fooddelivery.example>",
+          "subject": "40% off your next order",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "This week only",
+          "headers": {
+            "List-Unsubscribe": "<mailto:unsub@fooddelivery.example>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "fdplain",
+      "messages": [
+        {
+          "id": "fdplain-m3",
+          "from": "Food Delivery <orders@fooddelivery.example>",
+          "subject": "Rate your last delivery",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "How did we do?"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "gh",
+      "messages": [
+        {
+          "id": "gh-m1",
+          "from": "GitHub <notifications@github.com>",
+          "subject": "[acme/app] Run failed: tests - main",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "The workflow run failed"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "cf",
+      "messages": [
+        {
+          "id": "cf-m2",
+          "from": "Cloudflare <noreply@notify.cloudflare.com>",
+          "subject": "Your domain's certificate renews soon",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ack1",
+      "messages": [
+        {
+          "id": "ack1-m1",
+          "from": "Northwind Careers <careers@northwind.example>",
+          "subject": "Thank you for applying to Northwind",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "We received your application for Product Manager and will review it shortly."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ack2",
+      "messages": [
+        {
+          "id": "ack2-m2",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Application received: Operations Lead",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Thanks for applying. Our team will be in touch if there's a match."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rej1",
+      "messages": [
+        {
+          "id": "rej1-m1",
+          "from": "Contoso Talent <talent@contoso.example>",
+          "subject": "Thank you for applying to Contoso",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Unfortunately, we have decided to move forward with other candidates."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rej2",
+      "messages": [
+        {
+          "id": "rej2-m2",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Thank you for applying",
+          "date": "2026-06-01T09:00:00Z",
+          "snippet": "We received your application."
+        },
+        {
+          "id": "rej2-m3",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Re: Thank you for applying",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "We regret to inform you that we will not be moving forward."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "sent",
+      "messages": [
+        {
+          "id": "sent-m1",
+          "from": "You <you@example.com>",
+          "subject": "Following up on the Product role",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Hi Sam, just following up",
+          "from_me": true
+        },
+        {
+          "id": "sent-m2",
+          "from": "Mail Delivery Subsystem <mailer-daemon@googlemail.example>",
+          "subject": "Delivery Status Notification (Failure)",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Address not found"
+        }
+      ],
+      "in_inbox": true,
+      "unread": false
+    },
+    {
+      "id": "lonebounce",
+      "messages": [
+        {
+          "id": "lonebounce-m3",
+          "from": "Mail Delivery Subsystem <mailer-daemon@googlemail.example>",
+          "subject": "Delivery Status Notification (Delay)",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Message not delivered yet"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "active",
+      "messages": [
+        {
+          "id": "active-m1",
+          "from": "Priya <priya@client.example>",
+          "subject": "Kickoff notes",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": "Here are the notes"
+        },
+        {
+          "id": "active-m2",
+          "from": "Priya <priya@client.example>",
+          "subject": "Re: Kickoff notes",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Picking this back up"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "stale",
+      "messages": [
+        {
+          "id": "stale-m3",
+          "from": "Venue <events@venue.example>",
+          "subject": "Your spring event details",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "revived",
+      "messages": [
+        {
+          "id": "revived-m4",
+          "from": "Old Colleague <hello@oldjob.example>",
+          "subject": "Catching up",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "swept",
+      "messages": [
+        {
+          "id": "swept-m5",
+          "from": "Workshop <info@workshop.example>",
+          "subject": "Workshop materials",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": "Slides attached"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "starad",
+      "messages": [
+        {
+          "id": "starad-m1",
+          "from": "Shop Deals <hello@deals.shop.example>",
+          "subject": "Gift card inside",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "starred": true
+    },
+    {
+      "id": "family",
+      "messages": [
+        {
+          "id": "family-m2",
+          "from": "Brand News <news@news.brand.example>",
+          "subject": "Family plan offer",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "labels": [
+        "Family"
+      ]
+    },
+    {
+      "id": "keepold",
+      "messages": [
+        {
+          "id": "keepold-m3",
+          "from": "Landlord <office@property.example>",
+          "subject": "Lease documents",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "labels": [
+        "Keep"
+      ]
+    },
+    {
+      "id": "stardmarc",
+      "messages": [
+        {
+          "id": "stardmarc-m4",
+          "from": "dmarc@mail.example",
+          "subject": "Report domain: example.org Submitter: mail.example",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "starred": true
+    },
+    {
+      "id": "dmarc1",
+      "messages": [
+        {
+          "id": "dmarc1-m1",
+          "from": "noreply-dmarc-support@mail.example",
+          "subject": "Report domain: example.org Submitter: mail.example Report-ID: 123",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "dmarc2",
+      "messages": [
+        {
+          "id": "dmarc2-m2",
+          "from": "DMARC Aggregate <dmarcreport@reports.example>",
+          "subject": "DMARC aggregate report for example.org",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": false,
+      "unread": true
+    },
+    {
+      "id": "locker",
+      "messages": [
+        {
+          "id": "locker-m3",
+          "from": "Parcel Lockers <notify@lockers.example>",
+          "subject": "Your parcel is ready for pickup at Main St",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Pickup code 4821"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u1",
+      "messages": [
+        {
+          "id": "u1-m1",
+          "from": "Shop Deals <hello@deals.shop.example>",
+          "subject": "Weekend sale",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<mailto:unsubscribe@deals.shop.example?subject=unsubscribe>, <https://deals.shop.example/u/abc123>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u2",
+      "messages": [
+        {
+          "id": "u2-m2",
+          "from": "Weekly Digest <digest@letters.example>",
+          "subject": "This week in gardening: issue #12",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<mailto:leave@letters.example>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u3",
+      "messages": [
+        {
+          "id": "u3-m3",
+          "from": "Old List <list@plainhttp.example>",
+          "subject": "Monthly update",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<http://plainhttp.example/unsub>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "u4",
+      "messages": [
+        {
+          "id": "u4-m4",
+          "from": "Coach <coach@club.example>",
+          "subject": "Club update",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "",
+          "headers": {
+            "List-Unsubscribe": "<https://club.example/unsub>"
+          }
+        },
+        {
+          "id": "u4-m5",
+          "from": "You <you@example.com>",
+          "subject": "Re: Club update",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Thanks!",
+          "from_me": true
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl1",
+      "messages": [
+        {
+          "id": "rl1-m1",
+          "from": "Rec League <scores@rec-league.example>",
+          "subject": "Game schedule: week 3",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl2",
+      "messages": [
+        {
+          "id": "rl2-m2",
+          "from": "Rec League <scores@rec-league.example>",
+          "subject": "Standings after week 3",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl3",
+      "messages": [
+        {
+          "id": "rl3-m3",
+          "from": "Rec League <captains@rec-league.example>",
+          "subject": "Field change for Saturday",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl4",
+      "messages": [
+        {
+          "id": "rl4-m4",
+          "from": "Rec League <scores@rec-league.example>",
+          "subject": "Game schedule: week 4",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ut1",
+      "messages": [
+        {
+          "id": "ut1-m5",
+          "from": "City Utility <billing@utility.example>",
+          "subject": "Payment due soon",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ut2",
+      "messages": [
+        {
+          "id": "ut2-m6",
+          "from": "City Utility <billing@utility.example>",
+          "subject": "Payment reminder",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ut3",
+      "messages": [
+        {
+          "id": "ut3-m7",
+          "from": "City Utility <billing@utility.example>",
+          "subject": "Autopay payment scheduled",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "x1",
+      "messages": [
+        {
+          "id": "x1-m8",
+          "from": "Bakery <hello@bakery.example>",
+          "subject": "Holiday hours",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "x2",
+      "messages": [
+        {
+          "id": "x2-m9",
+          "from": "Bakery <hello@bakery.example>",
+          "subject": "New menu",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ]
+}

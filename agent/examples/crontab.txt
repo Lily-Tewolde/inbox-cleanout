@@ -1,0 +1,3 @@
+# Linux / macOS cron example: a report-only sweep every Sunday at 9:17 local time.
+# Add it with `crontab -e`. Change the paths. Add --apply-auto-approved only once you trust the dry runs.
+17 9 * * 0  cd "$HOME/inbox-cleanout" && "$HOME/.local/bin/inbox-cleanout" sweep --config config.yaml --provider gmail --out sweep-report.md 2>> sweep-error.log

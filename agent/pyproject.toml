@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inbox-cleanout"
+version = "0.1.0"
+description = "Dry-run-first cleanout and weekly sweep for Gmail and Outlook"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+gmail = ["google-api-python-client>=2", "google-auth-oauthlib>=1", "google-auth>=2"]
+outlook = ["msal>=1.24", "requests>=2.31"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+inbox-cleanout = "inbox_cleanout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
