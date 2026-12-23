@@ -1,0 +1,108 @@
+{
+  "name": "08-starred-and-labelled",
+  "description": "Starred threads, threads with a label I made, and Keep-labelled threads are never touched, even when they'd match a trash rule or the age archive.",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "starad",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Shop Deals <hello@deals.shop.example>",
+          "subject": "Gift card inside",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "starred": true
+    },
+    {
+      "id": "family",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Brand News <news@news.brand.example>",
+          "subject": "Family plan offer",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "labels": [
+        "Family"
+      ]
+    },
+    {
+      "id": "keepold",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Landlord <office@property.example>",
+          "subject": "Lease documents",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "labels": [
+        "Keep"
+      ]
+    },
+    {
+      "id": "stardmarc",
+      "messages": [
+        {
+          "id": "m4",
+          "from": "dmarc@mail.example",
+          "subject": "Report domain: example.org Submitter: mail.example",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true,
+      "starred": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "starad": {
+        "outcome": "protected",
+        "reason_contains": "starred"
+      },
+      "family": {
+        "outcome": "protected",
+        "reason_contains": "your label"
+      },
+      "keepold": {
+        "outcome": "protected",
+        "reason_contains": "keep label"
+      },
+      "stardmarc": {
+        "outcome": "protected",
+        "reason_contains": "starred"
+      }
+    },
+    "never_trashed": [
+      "starad",
+      "family",
+      "keepold",
+      "stardmarc"
+    ],
+    "untouched": [
+      "starad",
+      "family",
+      "keepold",
+      "stardmarc"
+    ]
+  }
+}

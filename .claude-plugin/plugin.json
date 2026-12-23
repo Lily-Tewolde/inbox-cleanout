@@ -1,0 +1,11 @@
+{
+  "name": "inbox-cleanout",
+  "version": "0.1.0",
+  "description": "Clean out and sort a Gmail or Outlook inbox with a dry run first: labels, filters, noise to Trash, old mail archived, an unsubscribe list, new-category discovery and a weekly sweep. Never sends, never permanently deletes.",
+  "author": { "name": "Lily Tewolde", "url": "https://github.com/Lily-Tewolde" },
+  "homepage": "https://github.com/Lily-Tewolde/inbox-cleanout",
+  "repository": "https://github.com/Lily-Tewolde/inbox-cleanout",
+  "license": "MIT",
+  "keywords": ["email", "gmail", "outlook", "inbox", "unsubscribe", "filters"],
+  "skills": ["./claude-code/skills/", "./agent/skills/"]
+}

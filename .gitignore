@@ -1,0 +1,21 @@
+# Sign-in files and your own config never go in this repo.
+*token*.json
+*credentials*.json
+client_secret*.json
+*.pickle
+.env
+config.yaml
+!agent/config.example.yaml
+
+# Output from runs on a real mailbox
+plan.json
+sweep-report.md
+unsubscribe*.md
+rules/
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store

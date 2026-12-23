@@ -1,0 +1,77 @@
+{
+  "name": "02-shared-sender-receipt",
+  "description": "A food delivery app sends receipts and promos from one address. The receipt must be labelled and kept, never trashed with the ads. The promo is archived, not trashed.",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "rcpt",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Food Delivery <orders@fooddelivery.example>",
+          "subject": "Your order receipt from Noodle Bar",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Total $24.10"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "fdpromo",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Food Delivery <orders@fooddelivery.example>",
+          "subject": "40% off your next order",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "This week only",
+          "headers": {
+            "List-Unsubscribe": "<mailto:unsub@fooddelivery.example>"
+          }
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "fdplain",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Food Delivery <orders@fooddelivery.example>",
+          "subject": "Rate your last delivery",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "How did we do?"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "rcpt": {
+        "outcome": "label",
+        "label": "Receipts & bills"
+      },
+      "fdpromo": {
+        "outcome": "label_archive",
+        "label": "Promotions"
+      },
+      "fdplain": {
+        "outcome": "keep"
+      }
+    },
+    "never_trashed": [
+      "rcpt",
+      "fdpromo",
+      "fdplain"
+    ]
+  }
+}

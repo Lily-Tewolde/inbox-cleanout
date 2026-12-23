@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd example: a report-only sweep every Sunday at 9:17.
+  1. Change YOUR_USER and the paths below.
+  2. cp com.example.inbox-cleanout.sweep.plist ~/Library/LaunchAgents/
+  3. launchctl load ~/Library/LaunchAgents/com.example.inbox-cleanout.sweep.plist
+  Add an apply-auto-approved argument (with two dashes in front) only once you trust the dry runs.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.inbox-cleanout.sweep</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOUR_USER/.local/bin/inbox-cleanout</string>
+    <string>sweep</string>
+    <string>--config</string>
+    <string>/Users/YOUR_USER/inbox-cleanout/config.yaml</string>
+    <string>--provider</string>
+    <string>gmail</string>
+    <string>--out</string>
+    <string>/Users/YOUR_USER/inbox-cleanout/sweep-report.md</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>17</integer>
+  </dict>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOUR_USER/inbox-cleanout/sweep-error.log</string>
+</dict>
+</plist>

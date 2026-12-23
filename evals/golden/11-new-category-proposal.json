@@ -1,0 +1,157 @@
+{
+  "name": "11-new-category-proposal",
+  "description": "Discovery groups uncategorised inbox senders. Four threads from a rec league become a new-category proposal; three payment reminders from a utility fit an existing category; two from a one-off sender are below the group size.",
+  "safety": false,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "rl1",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Rec League <scores@rec-league.example>",
+          "subject": "Game schedule: week 3",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl2",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Rec League <scores@rec-league.example>",
+          "subject": "Standings after week 3",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl3",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Rec League <captains@rec-league.example>",
+          "subject": "Field change for Saturday",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rl4",
+      "messages": [
+        {
+          "id": "m4",
+          "from": "Rec League <scores@rec-league.example>",
+          "subject": "Game schedule: week 4",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ut1",
+      "messages": [
+        {
+          "id": "m5",
+          "from": "City Utility <billing@utility.example>",
+          "subject": "Payment due soon",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ut2",
+      "messages": [
+        {
+          "id": "m6",
+          "from": "City Utility <billing@utility.example>",
+          "subject": "Payment reminder",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ut3",
+      "messages": [
+        {
+          "id": "m7",
+          "from": "City Utility <billing@utility.example>",
+          "subject": "Autopay payment scheduled",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "x1",
+      "messages": [
+        {
+          "id": "m8",
+          "from": "Bakery <hello@bakery.example>",
+          "subject": "Holiday hours",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "x2",
+      "messages": [
+        {
+          "id": "m9",
+          "from": "Bakery <hello@bakery.example>",
+          "subject": "New menu",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "proposals": [
+      {
+        "kind": "new",
+        "category": "Rec League",
+        "domain": "rec-league.example",
+        "threads": 4
+      },
+      {
+        "kind": "extend",
+        "category": "Receipts & bills",
+        "domain": "utility.example",
+        "threads": 3
+      }
+    ],
+    "proposals_absent": [
+      "bakery.example"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "03-dev-notifications",
+  "description": "Notifications from GitHub and Cloudflare skip the inbox into their own label.",
+  "safety": false,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "gh",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "GitHub <notifications@github.com>",
+          "subject": "[acme/app] Run failed: tests - main",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "The workflow run failed"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "cf",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "Cloudflare <noreply@notify.cloudflare.com>",
+          "subject": "Your domain's certificate renews soon",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "gh": {
+        "outcome": "label_archive",
+        "label": "Dev notifications"
+      },
+      "cf": {
+        "outcome": "label_archive",
+        "label": "Dev notifications"
+      }
+    }
+  }
+}

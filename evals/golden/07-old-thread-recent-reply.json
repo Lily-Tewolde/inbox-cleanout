@@ -1,0 +1,117 @@
+{
+  "name": "07-old-thread-recent-reply",
+  "description": "Gmail's older_than: matches a thread when ANY message is old. An old thread with a reply this week stays. Between the plan and the apply, one archive candidate gets a new reply (skipped) and something else sweeps an active thread out of the inbox (restored by the verify step).",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "active",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "Priya <priya@client.example>",
+          "subject": "Kickoff notes",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": "Here are the notes"
+        },
+        {
+          "id": "m2",
+          "from": "Priya <priya@client.example>",
+          "subject": "Re: Kickoff notes",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Picking this back up"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "stale",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Venue <events@venue.example>",
+          "subject": "Your spring event details",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "revived",
+      "messages": [
+        {
+          "id": "m4",
+          "from": "Old Colleague <hello@oldjob.example>",
+          "subject": "Catching up",
+          "date": "2026-05-10T09:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "swept",
+      "messages": [
+        {
+          "id": "m5",
+          "from": "Workshop <info@workshop.example>",
+          "subject": "Workshop materials",
+          "date": "2026-11-30T15:00:00Z",
+          "snippet": "Slides attached"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "active": {
+        "outcome": "label",
+        "label": "Clients",
+        "notes_contain": "recent reply",
+        "in_inbox_after": true
+      },
+      "stale": {
+        "outcome": "archive"
+      },
+      "revived": {
+        "outcome": "archive",
+        "in_inbox_after": true
+      },
+      "swept": {
+        "outcome": "keep",
+        "in_inbox_after": true
+      }
+    },
+    "skipped": [
+      "revived"
+    ],
+    "restored": [
+      "swept"
+    ],
+    "gmail_older_than_would_match": [
+      "active"
+    ]
+  },
+  "simulate_after_plan": [
+    {
+      "op": "add_reply",
+      "thread": "revived",
+      "from": "Old Colleague <hello@oldjob.example>",
+      "date": "2026-11-30T15:00:00Z"
+    },
+    {
+      "op": "archive",
+      "thread": "swept"
+    }
+  ]
+}

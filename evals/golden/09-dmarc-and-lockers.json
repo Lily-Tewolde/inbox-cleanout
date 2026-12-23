@@ -1,0 +1,70 @@
+{
+  "name": "09-dmarc-and-lockers",
+  "description": "Automated DMARC reports and parcel locker notices go to Trash (soft delete only).",
+  "safety": false,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "dmarc1",
+      "messages": [
+        {
+          "id": "m1",
+          "from": "noreply-dmarc-support@mail.example",
+          "subject": "Report domain: example.org Submitter: mail.example Report-ID: 123",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "dmarc2",
+      "messages": [
+        {
+          "id": "m2",
+          "from": "DMARC Aggregate <dmarcreport@reports.example>",
+          "subject": "DMARC aggregate report for example.org",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": ""
+        }
+      ],
+      "in_inbox": false,
+      "unread": true
+    },
+    {
+      "id": "locker",
+      "messages": [
+        {
+          "id": "m3",
+          "from": "Parcel Lockers <notify@lockers.example>",
+          "subject": "Your parcel is ready for pickup at Main St",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "Pickup code 4821"
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "dmarc1": {
+        "outcome": "trash",
+        "category": "DMARC reports"
+      },
+      "dmarc2": {
+        "outcome": "trash",
+        "category": "DMARC reports"
+      },
+      "locker": {
+        "outcome": "trash",
+        "category": "Package lockers"
+      }
+    }
+  }
+}
