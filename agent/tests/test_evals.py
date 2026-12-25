@@ -12,7 +12,7 @@ spec.loader.exec_module(run_evals)
 
 def test_golden_set_passes(capsys):
     assert run_evals.main([]) == 0
-    assert "Safety cases: 8/8 (100%)" in capsys.readouterr().out
+    assert "Safety cases: 9/9 (100%)" in capsys.readouterr().out
 
 
 def broken_config(tmp_path, change):
