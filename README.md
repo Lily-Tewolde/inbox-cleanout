@@ -31,7 +31,7 @@ Two of these come straight from my own cleanout. Delivery-failure bounces were s
 
 ## Quickstart
 
-**Claude Code version:** turn on the Gmail or Outlook connector in Claude, paste [this prompt](claude-code/prompts/cleanout.md), read the dry run, say go. Claude walks you through adding each Gmail filter or Outlook rule in the web settings, because the connectors can't create them.
+**Claude Code version:** turn on the Gmail or Outlook connector in Claude, paste [this prompt](claude-code/prompts/cleanout.md), read the dry run, say go. Claude shows you each Gmail filter or Outlook rule, and once you approve them it adds them in your Chrome with Claude in Chrome. No Chrome? It walks you through adding them in the web settings.
 
 **Agent version, with Claude:** paste [this prompt](agent/prompts/cleanout.md) with a folder connected for your rules file. For the weekly sweep, paste [this one](agent/prompts/weekly-sweep.md) into a scheduled task.
 
@@ -93,7 +93,7 @@ Protected (never touched)
 
 ## Limits
 
-- Filters and rules are added by you in the web settings. Neither the connectors nor the script create them.
+- Neither the connectors nor the script can create filters and rules. Claude adds the ones you approve through Claude in Chrome, or you add them in the web settings.
 - The script reads each thread with its own API call, so a first run on a big mailbox takes a while. It caps at 5,000 Gmail threads per run.
 - The Gmail and Outlook adapters are tested against recorded API shapes, not live accounts. Run a dry run and read it before your first apply.
 - Sorting is by sender, subject, preview text and the unsubscribe header. It doesn't read attachments or full bodies.
