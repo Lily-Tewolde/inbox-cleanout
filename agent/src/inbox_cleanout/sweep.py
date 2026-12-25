@@ -23,7 +23,10 @@ class SweepResult:
 
 
 def auto_approved(config: Config) -> set[str]:
-    names = {c.name for c in config.categories if c.auto_approve}
+    """Categories the sweep may change alone. One with except_any words never is, even if the config says so:
+    those words mean something important can look the same (a rejection that opens with "thank you for applying").
+    """
+    names = {c.name for c in config.categories if c.auto_approve and not c.except_any}
     if config.sweep_auto_archive_old:
         names.add(OLD_MAIL)
     return names

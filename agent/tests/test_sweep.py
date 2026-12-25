@@ -26,3 +26,12 @@ def test_sweep_applies_only_auto_approved(config, now):
     assert result.applied.applied == ["gh"]
     assert not b.raw("ad").trashed  # Ads isn't auto-approved in the example config
     assert "Applied auto-approved categories only" in render_sweep(result)
+
+
+def test_sweep_never_moves_applications_alone_even_if_approved(config, now):
+    apps = next(c for c in config.categories if c.name == "Applications Sent")
+    object.__setattr__(apps, "auto_approve", True)
+    b = mailbox(t("rej", m("1", "jobs@contoso.example", "Thank you for applying", snippet="We went another way.")))
+    result = run_sweep(b, config, now, apply_auto=True)
+    assert "Applications Sent" not in result.auto_categories
+    assert b.raw("rej").in_inbox and b.log == []

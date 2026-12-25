@@ -112,7 +112,7 @@ Set up with the person, once. Every week:
 1. Sort mail from the last 7 days (`sweep.window_days`) and re-check the age archive.
 2. Run discovery for new sender groups and propose filters or rules for them.
 3. Update the unsubscribe list with new senders.
-4. Apply only categories marked `auto_approve: true` (and the age archive if `sweep.auto_archive_old` is true), with the same re-check, snapshot and restore as step 5. Everything else waits in the report.
+4. Apply only categories marked `auto_approve: true`, and never one with `except_any` words such as Applications Sent, because a rejection can look the same. Those always wait for a yes. The age archive goes ahead too if `sweep.auto_archive_old` is true. All of it with the same re-check, snapshot and restore as step 5. Everything else waits in the report.
 5. Write the report to `sweep-reports/<date>.md` in their folder and end with a two-line summary: what changed on its own, and what's waiting for a yes.
 
 The prompt for a scheduled task is in [`prompts/weekly-sweep.md`](../../prompts/weekly-sweep.md). With the script, use `inbox-cleanout sweep` from cron, launchd or the example GitHub Actions workflow in `examples/`.

@@ -76,7 +76,7 @@ The connectors can't create Gmail filters or Outlook rules, so write each one ou
 **Outlook:** Settings (gear) > Mail > Rules > Add new rule.
 
 - With a work or school account, the Microsoft 365 connector may be able to create the rule itself, if their admin allows it. Same approval, same limits. Personal accounts can't.
-- Name it "Ads → Deleted Items". Condition: Sender address includes, with each ad sender's full address. Use a whole domain only if you searched it and everything it sends is ads, because `shop.com` also sends the receipts. Action: Move to Deleted Items. Leave **Run rule now** unticked and move the existing ads yourself in step 4. Leave any other option on the form as it is.
+- Name it "Ads → Deleted Items". Condition: Sender address includes, with each ad sender's full address. Never a whole domain: `shop.com` also sends the receipts, even if it hasn't sent one yet. Action: Move to Deleted Items. Leave **Run rule now** unticked and move the existing ads yourself in step 4. Leave any other option on the form as it is.
 - Leave off any sender that also sends receipts from the same address.
 - Then add the same addresses under Settings > Mail > Junk email > Blocked senders and domains.
 
@@ -112,7 +112,7 @@ The mail connectors can't create filters or rules, but you can add them in the p
 
 ## 6. Outlook: the ads, the unsubscribe list and old personal mail
 
-- After the rule has run, list what's still in the inbox by sender and offer to extend the rule.
+- After you've moved the existing ads, list what's still in the inbox by sender and offer to extend the rule.
 - Unsubscribe: list the senders with unsubscribe links for the person to click. If a page asks them to type their email address, don't fill it in. Block the sender instead.
 - Keep receipts, travel, banking and tickets. For old personal mail, ask category by category ("312 threads of old social notifications from 2021: Trash them?") and only trash the categories they approve.
 

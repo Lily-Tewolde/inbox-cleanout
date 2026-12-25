@@ -100,7 +100,7 @@ Protected (never touched)
 - Neither the connectors nor the script can create filters and rules. Claude adds the ones you approve through Claude in Chrome, or you add them in the web settings.
 - The script reads each thread with its own API call, so a first run on a big mailbox takes a while. It caps at 5,000 Gmail threads per run.
 - The Gmail and Outlook adapters are tested against recorded API shapes, not live accounts. Run a dry run and read it before your first apply.
-- The script sorts by words, so read the Applications Sent list in the dry run before you say go: an unusually worded rejection could be in it. The filters it writes only label those, so new ones stay in your inbox.
+- The script sorts by words, so read the Applications Sent list in the dry run before you say go: an unusually worded rejection could be in it. The filters it writes only label those, so new ones stay in your inbox, and the weekly sweep never moves them without asking.
 - Sorting is by sender, subject, preview text and the unsubscribe header. It doesn't read attachments or full bodies.
 - Gmail OAuth apps left in Testing expire the sign-in every 7 days, so a scheduled script asks you to sign in again.
 
