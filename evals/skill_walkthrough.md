@@ -43,16 +43,16 @@ Both: nothing in this case goes to Trash.
 
 ## 03-dev-notifications
 
-**V1.** Step 2: Dev notifications, label + skip inbox, both threads. Step 3 writes the Gmail filter: From `github.com OR cloudflare.com`, Skip the Inbox, label Dev notifications. Before the person ticks "Also apply", V1 searches it: neither thread is starred, labelled or has a message from the person, so ticking is fine.
+**V1.** Step 2: Dev notifications, label + skip inbox, both threads. Step 3 writes the Gmail filter from the exact notification addresses, never the whole domain, because `github.com` also sends receipts and sign-in alerts. "Also apply" stays unticked; step 4 sorts these two.
 
 **V2.** Same outcome: `gh` and `cf` label + archive. Dev notifications is `auto_approve: true` in the example config, so the weekly sweep may move these on its own.
 
 ## 04-application-acks
 
-**V1.** Both threads read "thank you for applying" / "application received" with nothing from the doesn't-have list. Applications Sent: label, skip inbox, mark read.
+**V1.** Both threads read "thank you for applying" / "application received" with nothing from the doesn't-have list. Applications Sent: labelled, and archived in step 4 because both are plain acknowledgements once read to the end. The filter only labels.
 
 ```text
-Applications Sent: 2 threads, label + skip inbox + mark read
+Applications Sent: 2 threads, label + archive (both read, plain acknowledgements)
   - "Thank you for applying to Northwind" from careers@northwind.example
   - "Application received: Operations Lead" from no-reply@jobs.fabrikam.example
 ```
@@ -92,7 +92,7 @@ Applications Sent: 2 threads, label + skip inbox + mark read
 
 A starred ad, an ad with the person's own "Family" label, an old thread with the Keep label, and a starred DMARC report.
 
-**V1.** Rule 4 covers all four. The report lists them under Protected with their reasons (starred, your label: Family, keep label, starred) and no step touches them. Step 3's pre-check matters here: the DMARC filter's search turns up the starred report, so V1 tells the person to leave "Also apply filter to matching conversations" unticked and trashes the other matches itself in step 4.
+**V1.** Rule 4 covers all four. The report lists them under Protected with their reasons (starred, your label: Family, keep label, starred) and no step touches them. This is why "Also apply filter to matching conversations" stays unticked: the DMARC filter would also have trashed the starred report. V1 trashes the others itself in step 4.
 
 **V2.** All four protected with the same reasons, no actions, and none of them appear in the apply log. Matches the runner.
 
@@ -146,7 +146,7 @@ Outlook mailbox: an ad, a flagged ad, a food delivery receipt and a food deliver
 
 No mail, just the filters.
 
-**V1.** Step 3's filters: Dev notifications (From `github.com OR cloudflare.com`, Skip the Inbox, label), Applications Sent (Has the words the acknowledgement phrases, Doesn't have the rejection words from step 3, "Also apply" left unticked, Skip the Inbox, Mark as read, label), DMARC reports (From `dmarc`, Has the words "Report domain", Delete it).
+**V1.** Step 3's filters: Dev notifications (From the exact notification addresses, Skip the Inbox, label), Applications Sent (label only. Has the words the acknowledgement phrases, Doesn't have the rejection words from step 3, "Also apply" left unticked), DMARC reports (From `dmarc`, Has the words "Report domain", Delete it).
 
 **V2.** `inbox-cleanout rules --for gmail` writes the same three plus one per category, including Ads with `-from:orders@fooddelivery.example` so the shared sender is excluded. The import file is valid Gmail filter XML and uses only label, archive, mark read and trash actions. Matches the runner.
 

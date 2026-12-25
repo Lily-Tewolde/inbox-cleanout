@@ -7,9 +7,11 @@ The method as I ran it: Claude does the work through your Gmail or Outlook conne
 ## Start here
 
 1. [Turn on your email](#turn-on-your-email) in Claude.
-2. Paste the prompt from [`prompts/cleanout.md`](prompts/cleanout.md).
-3. Read the dry run report and say go.
-4. Optional: connect [Claude in Chrome](https://claude.com/chrome) and stay signed in to your mail there, so Claude can add the filters for you.
+2. Optional: connect [Claude in Chrome](https://claude.com/chrome) and stay signed in to your mail there, so Claude can add your filters for you at the end.
+3. Paste the prompt from [`prompts/cleanout.md`](prompts/cleanout.md).
+4. Read the dry run report and say go. A dry run is a practice round: Claude shows you what it would move, and nothing changes yet.
+
+If Claude says it can't open the link in the prompt, open [the steps](skills/inbox-cleanout/SKILL.md), copy the whole page and paste it in instead.
 
 Or install it as a skill (see the main [README](../README.md#install)) and say _clean out my inbox_.
 

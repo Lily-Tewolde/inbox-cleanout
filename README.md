@@ -62,8 +62,8 @@ Then say _clean out my inbox_ (the simple version) or _sort my inbox properly_ (
 | Job | Simple version | Agent version |
 |---|---|---|
 | Dry run report: counts per category, samples, what's protected | ✓ | ✓ |
-| Labels and Gmail filters, applied to existing mail too | ✓ | ✓, plus a filter import file |
-| "Thanks for applying" out of the inbox, rejections kept in | ✓ | ✓ |
+| Labels for the mail you have, filters for new mail | ✓ | ✓, plus a filter import file |
+| "Thanks for applying" sorted, rejections and invites kept in the inbox | ✓ | ✓ |
 | DMARC reports, locker notices and lone bounces to Trash | ✓ | ✓ |
 | Archive mail older than 3 months, with snapshot and restore | ✓ | ✓ |
 | Outlook ads rule to Deleted Items, plus Blocked senders | ✓ | ✓ |
@@ -100,6 +100,7 @@ Protected (never touched)
 - Neither the connectors nor the script can create filters and rules. Claude adds the ones you approve through Claude in Chrome, or you add them in the web settings.
 - The script reads each thread with its own API call, so a first run on a big mailbox takes a while. It caps at 5,000 Gmail threads per run.
 - The Gmail and Outlook adapters are tested against recorded API shapes, not live accounts. Run a dry run and read it before your first apply.
+- The script sorts by words, so read the Applications Sent list in the dry run before you say go: an unusually worded rejection could be in it. The filters it writes only label those, so new ones stay in your inbox.
 - Sorting is by sender, subject, preview text and the unsubscribe header. It doesn't read attachments or full bodies.
 - Gmail OAuth apps left in Testing expire the sign-in every 7 days, so a scheduled script asks you to sign in again.
 
