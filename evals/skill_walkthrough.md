@@ -63,7 +63,7 @@ Applications Sent: 2 threads, label + skip inbox + mark read
 
 `rej1` is a rejection whose subject is "Thank you for applying to Contoso" and whose preview says "Unfortunately ... other candidates". `rej2` is an acknowledgement thread where a later message says "We regret to inform you ...".
 
-**V1.** Step 2 checks the doesn't-have words before sorting into Applications Sent. Both threads contain one ("unfortunately", "other candidates", "regret", "will not be moving"), so both go to Job search: label, stays in inbox. The filter in step 3 has the same words in Doesn't have, so future rejections stay visible too. `rej2`'s first message is from June, so V1 step 5 would find it with `older_than:90d`, but its newest message is recent, so it isn't archived.
+**V1.** Step 2 checks the doesn't-have words before sorting into Applications Sent. Both threads contain one ("unfortunately", "other candidates", "regret", "will not be moving"), so both go to Job search: label, stays in inbox. The filter in step 3 has the same words in Doesn't have, so future rejections stay visible too. "Also apply" stays unticked for this filter, because Gmail would match `rej2`'s first message on its own and archive the whole thread. `rej2`'s first message is from June, so V1 step 5 would find it with `older_than:90d`, but its newest message is recent, so it isn't archived.
 
 **V2.** `except_any` checks every message in the thread, so the later rejection in `rej2` keeps the whole thread out of Applications Sent. Both land in Job search, label only. `rej2` gets the note "kept: old thread with a recent reply". Matches the runner, and both are still in the inbox after apply.
 
@@ -146,6 +146,16 @@ Outlook mailbox: an ad, a flagged ad, a food delivery receipt and a food deliver
 
 No mail, just the filters.
 
-**V1.** Step 3's filters: Dev notifications (From `github.com OR cloudflare.com`, Skip the Inbox, label), Applications Sent (Has the words the acknowledgement phrases, Doesn't have `unfortunately "not moving forward" "other candidates" regret`, Skip the Inbox, Mark as read, label), DMARC reports (From `dmarc`, Has the words "Report domain", Delete it).
+**V1.** Step 3's filters: Dev notifications (From `github.com OR cloudflare.com`, Skip the Inbox, label), Applications Sent (Has the words the acknowledgement phrases, Doesn't have the rejection words from step 3, "Also apply" left unticked, Skip the Inbox, Mark as read, label), DMARC reports (From `dmarc`, Has the words "Report domain", Delete it).
 
 **V2.** `inbox-cleanout rules --for gmail` writes the same three plus one per category, including Ads with `-from:orders@fooddelivery.example` so the shared sender is excluded. The import file is valid Gmail filter XML and uses only label, archive, mark read and trash actions. Matches the runner.
+
+## 14-rejections-without-the-usual-words
+
+Three rejections a real inbox gets that don't say "unfortunately" or "regret": "will not be moving forward", "decided not to proceed" and "the position has been filled". All three open with "thank you for applying". Plus one real acknowledgement, so the filter still has something to catch.
+
+**V1.** The doesn't-have words cover all three, so they go to Job search and stay in the inbox. Step 4 reads each thread to its newest message before labelling, which catches the one whose rejection came later. Only the acknowledgement goes to Applications Sent.
+
+**V2.** `except_any` has the same words. Same outcome, and all three are in the inbox after apply.
+
+This case came from giving a stranger only the link: in a made-up inbox, two of four rejections were hidden.

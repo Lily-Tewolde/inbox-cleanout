@@ -1,15 +1,26 @@
-# Claude Code version
+# Simple version
+
+It works in the Claude app, Cowork and Claude Code. You don't need to code, even though the folder is called `claude-code`.
 
 The method as I ran it: Claude does the work through your Gmail or Outlook connector, and once you approve the filters and rules, it adds them for you in Chrome, or tells you exactly what to add. No code, no setup beyond turning a connector on.
 
 ## Start here
 
-1. Turn on the Gmail or Outlook connector in Claude.
+1. [Turn on your email](#turn-on-your-email) in Claude.
 2. Paste the prompt from [`prompts/cleanout.md`](prompts/cleanout.md).
 3. Read the dry run report and say go.
 4. Optional: connect [Claude in Chrome](https://claude.com/chrome) and stay signed in to your mail there, so Claude can add the filters for you.
 
 Or install it as a skill (see the main [README](../README.md#install)) and say _clean out my inbox_.
+
+## Turn on your email
+
+1. Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+2. Find **Gmail**, or **Microsoft 365** for Outlook, and click Connect. For Outlook, choose Personal account or Work or school account.
+3. In your chat, click **+**, then **Connectors**, and switch it on.
+4. Use **Manual** mode, or set the connector's tools to **Always ask** where you see that option. Then Claude has to ask before each change, on top of waiting for your go.
+
+Personal Outlook, Hotmail and Live accounts work on Free, Pro, Max and Ultra. On a Team or Enterprise plan, or with a work account, an admin may need to turn it on first.
 
 ## What's here
 

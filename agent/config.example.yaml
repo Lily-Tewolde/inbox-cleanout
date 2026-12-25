@@ -66,7 +66,7 @@ categories:
       subject_any: [thank you for applying, thanks for applying, application received, we received your application]
       body_any: [thank you for applying, thanks for applying, we received your application]
     # A rejection often opens with "thank you for applying". These words keep it in your inbox.
-    except_any: [unfortunately, not moving forward, other candidates, regret, decided not to, will not be moving]
+    except_any: [unfortunately, regret, not moving forward, not be moving, decided not to, other candidates, other applicants, position has been filled]
 
   - name: Job search
     action: label

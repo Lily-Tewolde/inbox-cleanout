@@ -14,7 +14,7 @@ It comes in two versions:
 
 | | What it is | Best for | Start |
 |---|---|---|---|
-| **[Claude Code version](claude-code/)** | A skill and one prompt. Claude does the cleanout through your Gmail or Outlook connector, the way I did mine. | A one-time cleanout, no setup | [`claude-code/prompts/cleanout.md`](claude-code/prompts/cleanout.md) |
+| **Start here: [simple version](claude-code/)** (works in the Claude app) | One prompt to paste, or a skill. Claude does the cleanout through your Gmail or Outlook connector, the way I did mine. | A one-time cleanout, no setup | [`claude-code/prompts/cleanout.md`](claude-code/prompts/cleanout.md) |
 | **[Agent version](agent/)** | The upgrade: a config of categories, a dry run every time, an unsubscribe list, discovery of new categories and a weekly sweep. As a skill for Claude, or as a Python script that runs on its own. | Keeping it clean every week | [`agent/prompts/cleanout.md`](agent/prompts/cleanout.md) or [`agent/README.md`](agent/README.md) |
 
 ## Safety rules
@@ -25,19 +25,23 @@ Both versions hold these, and the tests check them:
 2. **Never sends anything,** and never opens or submits a link from an email. Unsubscribe links are listed for you to click.
 3. **Trash only.** No permanent delete, ever. The script's Gmail scope can't permanently delete even by mistake.
 4. **Hands off what you care about:** starred or flagged threads, threads with your own labels, and any thread you wrote in.
-5. **Active threads stay.** Old mail is archived by its newest message, and a snapshot before archiving puts back anything active that got swept.
+5. **Emails can't give Claude orders.** Instructions written inside a message are ignored and shown to you.
+6. **Active threads stay.** Old mail is archived by its newest message, and a snapshot before archiving puts back anything active that got swept.
 
 Two of these come straight from my own cleanout. Delivery-failure bounces were sitting inside my real conversations, so trashing them by thread would have trashed my own emails. And Gmail's `older_than:` matches a thread when any one message is old, so threads with replies from this week got archived too.
 
 ## Quickstart
 
-**Claude Code version:** turn on the Gmail or Outlook connector in Claude, paste [this prompt](claude-code/prompts/cleanout.md), read the dry run, say go. Claude shows you each Gmail filter or Outlook rule, and once you approve them it adds them in your Chrome with Claude in Chrome. No Chrome? It walks you through adding them in the web settings.
+**Simple version:** [turn on your email in Claude](claude-code/README.md#turn-on-your-email), paste [this prompt](claude-code/prompts/cleanout.md), read the dry run, say go. Claude shows you each Gmail filter or Outlook rule, and once you approve them it adds them in your Chrome with Claude in Chrome. No Chrome? It walks you through adding them in the web settings.
 
 **Agent version, with Claude:** paste [this prompt](agent/prompts/cleanout.md) with a folder connected for your rules file. For the weekly sweep, paste [this one](agent/prompts/weekly-sweep.md) into a scheduled task.
 
 **Agent version, as a script:**
 
+You need Python 3.10 or newer.
+
 ```bash
+git clone https://github.com/Lily-Tewolde/inbox-cleanout && cd inbox-cleanout
 pip install "./agent[gmail]"
 inbox-cleanout plan --config agent/config.example.yaml --provider fake --fixture agent/examples/sample-mailbox.json
 ```
@@ -51,11 +55,11 @@ claude plugin marketplace add Lily-Tewolde/inbox-cleanout
 claude plugin install inbox-cleanout@inbox-cleanout
 ```
 
-Then say _clean out my inbox_ (the Claude Code version) or _sort my inbox properly_ (the agent version).
+Then say _clean out my inbox_ (the simple version) or _sort my inbox properly_ (the agent version).
 
 ## What it does
 
-| Job | Claude Code version | Agent version |
+| Job | Simple version | Agent version |
 |---|---|---|
 | Dry run report: counts per category, samples, what's protected | ✓ | ✓ |
 | Labels and Gmail filters, applied to existing mail too | ✓ | ✓, plus a filter import file |
@@ -101,7 +105,7 @@ Protected (never touched)
 
 ## Tested
 
-13 golden mailboxes in [`evals/golden/`](evals/golden/), one per case, scored by [`evals/run_evals.py`](evals/run_evals.py) on every pull request, plus unit tests on an in-memory mailbox. The [skill walkthrough](evals/skill_walkthrough.md) runs both skills' steps against the same mailboxes.
+14 golden mailboxes in [`evals/golden/`](evals/golden/), one per case, scored by [`evals/run_evals.py`](evals/run_evals.py) on every pull request, plus unit tests on an in-memory mailbox. The [skill walkthrough](evals/skill_walkthrough.md) runs both skills' steps against the same mailboxes.
 
 ---
 
