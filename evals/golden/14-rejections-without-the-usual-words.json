@@ -1,0 +1,105 @@
+{
+  "name": "14-rejections-without-the-usual-words",
+  "description": "Rejections that never say 'unfortunately' or 'regret' and open with 'Thank you for applying'. They stay in the inbox, including one that arrives later in an acknowledgement thread. A real acknowledgement still leaves it.",
+  "safety": true,
+  "provider": "gmail",
+  "me": [
+    "you@example.com"
+  ],
+  "now": "2026-12-01T12:00:00Z",
+  "threads": [
+    {
+      "id": "rejA",
+      "messages": [
+        {
+          "id": "rejA-0",
+          "from": "Northwind Careers <careers@northwind.example>",
+          "subject": "Thank you for applying to Northwind",
+          "date": "2026-11-27T10:00:00Z",
+          "snippet": "After careful review, we will not be moving forward with your application."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rejB",
+      "messages": [
+        {
+          "id": "rejB-0",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Thank you for applying",
+          "date": "2026-11-10T09:00:00Z",
+          "snippet": "We received your application."
+        },
+        {
+          "id": "rejB-1",
+          "from": "Hiring <no-reply@jobs.fabrikam.example>",
+          "subject": "Re: Thank you for applying",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "We have decided not to proceed with your application at this time."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "rejC",
+      "messages": [
+        {
+          "id": "rejC-0",
+          "from": "Contoso Talent <talent@contoso.example>",
+          "subject": "Thank you for applying to Contoso",
+          "date": "2026-11-26T10:00:00Z",
+          "snippet": "The position has been filled. We will keep your resume on file."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    },
+    {
+      "id": "ack",
+      "messages": [
+        {
+          "id": "ack-0",
+          "from": "Hiring <no-reply@jobs.tailspin.example>",
+          "subject": "Thank you for applying to Tailspin",
+          "date": "2026-11-28T10:00:00Z",
+          "snippet": "We received your application and will be in touch."
+        }
+      ],
+      "in_inbox": true,
+      "unread": true
+    }
+  ],
+  "expected": {
+    "threads": {
+      "rejA": {
+        "outcome": "label",
+        "label": "Job search",
+        "in_inbox_after": true
+      },
+      "rejB": {
+        "outcome": "label",
+        "label": "Job search",
+        "in_inbox_after": true
+      },
+      "rejC": {
+        "outcome": "label",
+        "label": "Job search",
+        "in_inbox_after": true
+      },
+      "ack": {
+        "outcome": "label_archive",
+        "label": "Applications Sent",
+        "in_inbox_after": false
+      }
+    },
+    "never_trashed": [
+      "rejA",
+      "rejB",
+      "rejC",
+      "ack"
+    ]
+  }
+}

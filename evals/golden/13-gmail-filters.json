@@ -1,6 +1,6 @@
 {
   "name": "13-gmail-filters",
-  "description": "The Gmail filters match the method: dev notifications skip the inbox, acknowledgements are archived and marked read with the rejection words in Doesn't have, DMARC reports go to Trash, and the Ads filter excludes the shared sender.",
+  "description": "Filters run on new mail with nobody reading it, so they only hide what can't matter. Word matches and whole domains get a label and stay in the inbox. DMARC reports go to Trash. The Ads filter excludes the shared sender and anything that looks like a receipt.",
   "safety": true,
   "provider": "gmail",
   "me": [
@@ -12,20 +12,22 @@
     "gmail_filters": {
       "Dev notifications": {
         "from_contains": "github.com",
-        "skip_inbox": true,
+        "skip_inbox": false,
         "label": "Dev notifications"
       },
       "Applications Sent": {
         "doesnt_have_contains": "unfortunately",
-        "skip_inbox": true,
-        "mark_read": true
+        "skip_inbox": false,
+        "mark_read": false,
+        "label": "Applications Sent"
       },
       "DMARC reports": {
         "trash": true
       },
       "Ads": {
         "trash": true,
-        "has_words_contains": "-from:orders@fooddelivery.example"
+        "has_words_contains": "-from:orders@fooddelivery.example",
+        "doesnt_have_contains": "receipt"
       }
     }
   }

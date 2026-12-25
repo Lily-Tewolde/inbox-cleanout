@@ -30,7 +30,7 @@ inbox-cleanout apply --plan plan.json --confirm --config config.yaml --provider 
 | `apply --plan plan.json --confirm` | Applies a reviewed plan. Re-reads each thread first and skips any that changed, then restores anything active that got swept. | Yes, after you type `apply` |
 | `unsubscribe-list` | Senders with their `List-Unsubscribe` links, for you to click | No |
 | `discover` | Groups the senders no category caught and proposes categories, with the YAML to paste | No |
-| `rules` | Gmail filters (instructions plus an import file) and Outlook rules plus a blocked-senders list | No, you add them |
+| `rules` | Gmail filters (instructions plus an import file) and Outlook rules plus a blocked-senders list | No. You add them, or Claude does in Chrome once you approve |
 | `sweep` | The weekly report: plan, proposals, unsubscribe links. `--apply-auto-approved` applies only categories marked `auto_approve: true` | Only with that flag |
 
 ## Example dry run

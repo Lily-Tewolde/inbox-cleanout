@@ -37,6 +37,26 @@ def _sender_terms(cat: Category) -> list[str]:
     return m.from_addresses + m.from_domains + [f"{lp}@" for lp in m.from_local_parts]
 
 
+# What a sender that mostly sends ads might also send. A delete filter never touches these.
+KEEP_WORDS = ["receipt", "invoice", "your order", "order confirmation", "refund", "password", "verification code"]
+
+
+def may_hide(cat: Category) -> bool:
+    """A filter runs on every new email with nobody reading it, so it hides mail only when that's safe.
+
+    Words alone, or a whole domain, can catch a rejection, a receipt or a sign-in alert. Those only get a label.
+    """
+    m = cat.match
+    if cat.action == "trash":
+        return bool(_sender_terms(cat))
+    return bool(m.from_addresses or m.from_local_parts) and not m.from_domains and not cat.except_any
+
+
+def _doesnt_have(cat: Category) -> list[str]:
+    guard = KEEP_WORDS if cat.action == "trash" and cat.match.from_domains else []
+    return _unique(list(cat.except_any) + guard)
+
+
 def _shared_in(cat: Category, config: Config) -> list[str]:
     from .classify import domain_matches
 
@@ -85,11 +105,11 @@ def gmail_filters(config: Config) -> list[GmailFilter]:
             category=cat.name,
             from_=" OR ".join(senders),
             has_words=has,
-            doesnt_have=" ".join(f'"{w}"' if " " in w else w for w in cat.except_any),
-            label="" if cat.action == "trash" else cat.label,
-            skip_inbox=cat.action == "skip_inbox",
-            mark_read=cat.mark_read,
-            trash=cat.action == "trash",
+            doesnt_have=" ".join(f'"{w}"' if " " in w else w for w in _doesnt_have(cat)),
+            label="" if cat.action == "trash" and may_hide(cat) else (cat.label or cat.name),
+            skip_inbox=cat.action == "skip_inbox" and may_hide(cat),
+            mark_read=cat.mark_read and may_hide(cat),
+            trash=cat.action == "trash" and may_hide(cat),
         )
         filters.append(f)
     return filters
@@ -182,22 +202,23 @@ def outlook_rules(config: Config) -> tuple[list[OutlookRule], list[str]]:
             senders = [s for s in senders if s not in shared_domains]
         if not senders and not keywords:
             continue
-        if cat.action == "trash":
+        hide = may_hide(cat)
+        if cat.action == "trash" and hide:
             action = "Move to Deleted Items"
-        elif cat.action == "skip_inbox":
+        elif cat.action == "skip_inbox" and hide:
             action = f"Move to folder: {cat.label}"
         else:
-            action = f"Categorize: {cat.label}"
-        if cat.mark_read:
+            action = f"Categorize: {cat.label or cat.name}"
+        if cat.mark_read and hide:
             action += "; Mark as read"
         rules.append(
             OutlookRule(
                 name={"trash": f"{cat.name} → Deleted Items", "skip_inbox": f"{cat.name} → {cat.label} folder"}.get(
-                    cat.action, cat.name
+                    cat.action if hide else "", cat.name
                 ),
                 senders=senders,
                 keywords=keywords,
-                except_words=list(cat.except_any),
+                except_words=_doesnt_have(cat),
                 action=action,
                 left_off=sorted(shared),
             )
@@ -228,5 +249,6 @@ def outlook_instructions(rules: list[OutlookRule], blocked: list[str]) -> str:
             lines.append("- Left off on purpose (they send receipts from the same address): " + ", ".join(r.left_off))
         lines.append("")
     lines += ["# Blocked senders and domains", "", f"Where: {OUTLOOK_BLOCK_PATH}.", ""]
+    lines += ["Block a whole domain only if everything it sends is ads. Blocking stops its receipts too.", ""]
     lines += [f"- {b}" for b in blocked] or ["- none"]
     return "\n".join(lines) + "\n"
